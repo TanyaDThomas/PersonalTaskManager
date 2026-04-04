@@ -22,12 +22,7 @@ namespace PersonalTaskManager.Services
                 .ToListAsync();
         }
 
-        //public async Task<IEnumerable<Category>> GetByCategoryAsync()
-        //{
-        //    return await _context.Categories
-        //        .AsNoTracking()
-        //        .GroupBy(c => c.Id)
-        //}
+      
 
 
     }
