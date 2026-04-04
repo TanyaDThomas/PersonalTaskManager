@@ -59,36 +59,7 @@ namespace PersonalTaskManager.Controllers
             return View(viewModel);
         }
 
-        //public async Task<IActionResult> Index()
-        //{
-        //    var userId = _userManager.GetUserId(User);
-        //    var isAdmin = User.IsInRole("Admin");  
-
-        //    List<ToDo> todos;
-
-        //    if (isAdmin)
-        //    {
-        //        todos = await _context.ToDos
-        //            .Include(t => t.Category)
-        //            .Where(t => !t.IsDeleted)
-        //            .ToListAsync();
-        //    }
-        //    else
-        //    {
-        //        todos = await _context.ToDos
-        //            .Include(t => t.Category)
-        //            .Where(t => t.UserId == userId && !t.IsDeleted)
-        //            .ToListAsync();
-        //    }
-
-        //    var viewModel = new ToDoIndexViewModel
-        //    {
-        //        Tasks = todos
-        //    };
-
-        //    return View(viewModel);
-        //}
-
+   
         //GET Details ToDO
         public async Task<IActionResult> Details(int id)
         {
