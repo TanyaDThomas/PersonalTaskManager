@@ -1,6 +1,6 @@
 # Personal Task Manager (ASP.NET Core MVC)
 
-A simple personal task management web application built as a practice project to learn ASP.NET Core MVC, Identity authentication, role-based authorization, and Entity Framework Core with SQL Server.
+A simple personal task management web application built as a practice project to practice ASP.NET Core MVC and Entity Framework Core with SQL Server and learn Identity authentication and role-based authorization..
 
 This project allows users to manage their own tasks and categories, while providing an admin view for moderation.
 
