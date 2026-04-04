@@ -1,0 +1,32 @@
+﻿@model IEnumerable<PersonalTaskManager.Models.Category>
+
+@{
+    ViewData["Title"] = "List of Categories";
+}
+
+<h2>List of Categories</h2>
+<br />
+
+<p><a asp-action="Create" class="btn btn-primary">Add New Category</a></p>
+
+<table class="table table-striped">
+    <tr>
+        <th>Category</th>
+        <th>Actions</th>
+    </tr>
+@foreach(var category in Model)
+{
+    <tr>
+            <td>@category.Name</td>
+
+            <td>
+                <form asp-action="Delete" asp-controller="Category"
+                      asp-route-id="@category.Id"
+                      method="post"
+                      class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+    </tr>
+}
+</table>

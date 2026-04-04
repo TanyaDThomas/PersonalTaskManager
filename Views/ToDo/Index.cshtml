@@ -1,0 +1,47 @@
+﻿@model PersonalTaskManager.ViewModels.ToDoIndexViewModel
+
+@{
+    ViewData["Title"] = "ToDo Lists";
+}
+
+<h2>ToDo Lists</h2>
+<br />
+
+<p><a asp-action="Create" class="btn btn-primary">Add New Task</a></p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var list in Model.Tasks)
+        {
+           <tr>
+                <td>@list.TaskName</td>
+                <td>@list.Category?.Name</td>
+                <td>@(list.IsCompleted ? "Complete" : "Incomplete")</td>
+                <td>
+                    <a asp-action="Details" asp-controller="ToDo"
+                        asp-route-id="@list.Id"
+                        class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Update" asp-contoller="ToDo"
+                        asp-route-id="@list.Id"
+                        class="btn btn-sm btn-warning">Edit</a>
+                    <form asp-action="Delete" asp-controller="ToDo"
+                          asp-route-id="@list.Id"
+                          method="post"
+                          class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot></tfoot> 
+</table>

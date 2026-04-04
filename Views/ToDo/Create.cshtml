@@ -1,0 +1,54 @@
+﻿@model PersonalTaskManager.ViewModels.ToDoCreateViewModel
+
+@{
+    ViewData["Title"] = "Create a ToDo List";
+}
+
+<h2>Add New ToDo List</h2>
+<br />
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="row mb-3 align-content-center">
+       
+            <label asp-for="TaskName" class="form-label">Task Name</label>
+            <input asp-for="TaskName" class="form-control" />
+            <span asp-validation-for="TaskName" class="text-danger"></span>
+       
+
+        
+            <label asp-for="CategoryId" class="form-label">Category</label>
+            <select asp-for="CategoryId"
+                    asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+     
+
+        
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+      
+
+       
+            <label asp-for="DueDate" class="form-label">Due Date</label>
+            <input asp-for="DueDate" class="form-control" />
+            <span asp-validation-for="DueDate" class="text-danger"></span>
+      
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+            @section Scripts 
+            {
+@{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+            }

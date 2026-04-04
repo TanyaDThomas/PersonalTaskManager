@@ -1,0 +1,32 @@
+﻿@model List<PersonalTaskManager.Models.Category>
+
+
+<div class="p-3 border-end" style="min-height: 100vh; width: 220px;">
+    <h5>Categories</h5>
+
+    <ul class="list-unstyled">
+        <li>
+            <a asp-controller="ToDo" asp-action="Index">All Tasks</a>
+        </li>
+
+        @foreach (var cat in Model)
+        {
+            <li>
+                <a asp-controller="ToDo"
+                       asp-action="Index"
+                       asp-route-categoryId="@cat.Id">
+                    @cat.Name
+                </a>
+            </li>
+        }
+    </ul>
+
+    <hr />
+
+    <a asp-controller="Category"
+           asp-action="Create"
+           class="btn btn-sm btn-primary w-100">
+        + Add Category
+    </a>
+</div>
+ 

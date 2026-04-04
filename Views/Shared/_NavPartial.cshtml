@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index">ToDo</a>
+    </li>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @* @if (User.IsInRole("Admin")) *@
+        
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="Index">Category</a>
+            </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="RecycleBin" asp-action="Index">RecycleBin</a>
+        </li>
+
+   
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index">Profile</a>
+            </li>
+    }
+
+</ul>
