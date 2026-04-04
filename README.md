@@ -108,7 +108,13 @@ Focus was on backend logic and ASP.NET Core fundamentals rather than UI/UX desig
 
 ## 📷 Screenshots
 
+| Dashboard | Create Task | Categories |
+|----------|------------|------------|
+| ![img1](Screenshots/LoginPage.png) | ![img2](Screenshots/DetailsPage.png) | ![img3](Screenshots/TodoPage.png) |
 
+| Recycle Bin | Task Details |
+|------------|-------------|
+| ![img4](Screenshots/RecycleBin.png) | ![img5](Screenshots/CategoryPage.png) |
 
 ---
 
