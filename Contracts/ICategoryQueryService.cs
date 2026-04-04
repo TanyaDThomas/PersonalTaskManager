@@ -7,6 +7,6 @@ namespace PersonalTaskManager.Contracts
     {
         Task<IEnumerable<Category>> GetAllAsync();
     
-        //Task<IEnumerable<Category>> GetByCategoryAsync();
+  
     }
 }
