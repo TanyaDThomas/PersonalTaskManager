@@ -72,8 +72,49 @@ This project was built as a learning exercise and helped me understand:
 
 ---
 
-## ⚙️ Setup Instructions
+ ⚙️ Setup Instructions
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/yourusername/PersonalTaskManager.git
+
+2. Update the connection string in appsettings.json:
+
+"ConnectionStrings": {
+  "DefaultConnection": "your-sql-server-connection-string"
+}
+
+3. Apply migrations:
+
+dotnet ef database update
+
+4. Run the project:
+
+dotnet run
+
+
+## 🔐 Default Roles
+User: Can manage their own tasks and categories
+Admin: Can view all tasks for moderation
+
+
+## 📌 Notes
+This is a learning project and not intended for production use
+Focus was on backend logic and ASP.NET Core fundamentals rather than UI/UX design
+📷 Screenshots (optional)
+
+## Add screenshots 
+
+## 🧠 Future Improvements
+Improve UI/UX design (Bootstrap or Tailwind styling)
+Add task filtering and search
+Add due date reminders/notifications
+Improve category management UI
+Pagination for large task lists
+API version of the project
+
+## 📄 License
+
+This project is for educational purposes.
+
+## Author
