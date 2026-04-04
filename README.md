@@ -77,7 +77,6 @@ This project was built as a learning exercise and helped me understand:
 1. Clone the repository:
    ```bash
    git clone https://github.com/yourusername/PersonalTaskManager.git
-```
 2. Update the connection string in appsettings.json:
 
 "ConnectionStrings": {
