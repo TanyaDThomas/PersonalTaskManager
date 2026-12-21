@@ -123,7 +123,8 @@ The application will start using the configured development environment.
 
 ## Architecture
 
-An architecture diagram and database relationship diagram will be added here to document the application's structure and data relationships.
+|---|---|
+| ![Architecture](./Screenshots/mermaid-diagram.png) | ![Task Dashboard](./Screenshots/TodoPage.png) |
 
 ## License
 
@@ -135,6 +136,3 @@ See the [LICENSE](./LICENSE) file.
 
 - [GitHub Profile](https://github.com/TanyaDThomas)
 - [Personal Portfolio](https://www.tanyadthomas.com/)
-
-
-
