@@ -1,38 +1,34 @@
-﻿using Microsoft.AspNetCore.Authorization;
-//using System.Security.Claims;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PersonalTaskManager.Contracts;
-using PersonalTaskManager.Data;
-using PersonalTaskManager.Models;
-using PersonalTaskManager.Services;
+using PersonalTaskManager.Domain;
+using PersonalTaskManager.Infrastructure.Data;
 using PersonalTaskManager.ViewModels;
-using System.ComponentModel.DataAnnotations;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PersonalTaskManager.Controllers
 {
     [Authorize]
     public class ToDoController : Controller
     {
-
-        private readonly IToDoService _todoService;
-        private readonly IToDoQueryService _queryService;
         private readonly TaskManagerDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public ToDoController(TaskManagerDbContext context, IToDoQueryService queryService, IToDoService todoService, UserManager<IdentityUser> userManager)
+        public ToDoController(
+            TaskManagerDbContext context,
+            UserManager<IdentityUser> userManager)
         {
             _context = context;
-            _queryService = queryService;
-            _todoService = todoService;
             _userManager = userManager;
         }
 
+        // GET: ToDo
         public async Task<IActionResult> Index(int? categoryId)
         {
             var userId = _userManager.GetUserId(User);
+            if (userId == null) return Unauthorized();
+
             var isAdmin = User.IsInRole("Admin");
 
             var query = _context.ToDos
@@ -44,9 +40,9 @@ namespace PersonalTaskManager.Controllers
                 query = query.Where(t => t.UserId == userId);
             }
 
-            if (categoryId != null)
+            if (categoryId.HasValue)
             {
-                query = query.Where(t => t.CategoryId == categoryId);
+                query = query.Where(t => t.CategoryId == categoryId.Value);
             }
 
             var todos = await query.ToListAsync();
@@ -56,11 +52,27 @@ namespace PersonalTaskManager.Controllers
                 Tasks = todos
             };
 
+            // Retrieve owner emails for the Admin view only.
+            if (isAdmin)
+            {
+                var ownerIds = todos
+                    .Select(t => t.UserId)
+                    .Distinct()
+                    .ToList();
+
+                var owners = await _userManager.Users
+                    .Where(u => ownerIds.Contains(u.Id))
+                    .ToListAsync();
+
+                viewModel.OwnerEmails = owners.ToDictionary(
+                    u => u.Id,
+                    u => u.Email ?? u.UserName ?? "Unknown");
+            }
+
             return View(viewModel);
         }
 
-   
-        //GET Details ToDO
+        // GET: ToDo/Details/5
         public async Task<IActionResult> Details(int id)
         {
             var userId = _userManager.GetUserId(User);
@@ -68,17 +80,16 @@ namespace PersonalTaskManager.Controllers
 
             var isAdmin = User.IsInRole("Admin");
 
-            var query = _context.ToDos.AsQueryable();
+            var query = _context.ToDos
+                .Include(t => t.Category)
+                .Where(t => !t.IsDeleted);
 
             if (!isAdmin)
             {
                 query = query.Where(t => t.UserId == userId);
             }
 
-            var todo = await _context.ToDos
-                .Include(t => t.Category)
-                .FirstOrDefaultAsync(t => t.Id == id);
-
+            var todo = await query.FirstOrDefaultAsync(t => t.Id == id);
 
             if (todo == null) return NotFound();
 
@@ -96,21 +107,23 @@ namespace PersonalTaskManager.Controllers
             return View(viewModel);
         }
 
-        //GET Create ToDo
-        public IActionResult Create()
+        // GET: ToDo/Create
+        public async Task<IActionResult> Create()
         {
             var userId = _userManager.GetUserId(User);
+            if (userId == null) return Unauthorized();
 
             var viewModel = new ToDoCreateViewModel
             {
-                Categories = _context.Categories
+                Categories = await _context.Categories
                     .Where(c => c.UserId == userId)
-                    .ToList()
+                    .ToListAsync()
             };
 
             return View(viewModel);
         }
 
+        // POST: ToDo/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateAsync(ToDoCreateViewModel viewModel)
@@ -118,13 +131,23 @@ namespace PersonalTaskManager.Controllers
             var userId = _userManager.GetUserId(User);
             if (userId == null) return Unauthorized();
 
+            var categoryExists = await _context.Categories
+                .AnyAsync(c => c.Id == viewModel.CategoryId && c.UserId == userId);
+
+            if (!categoryExists)
+            {
+                ModelState.AddModelError(
+                    nameof(viewModel.CategoryId),
+                    "Please select a valid category.");
+            }
+
             if (!ModelState.IsValid)
             {
                 viewModel.Categories = await _context.Categories
                     .Where(c => c.UserId == userId)
                     .ToListAsync();
 
-                return View(viewModel);
+                return View("Create", viewModel);
             }
 
             var todo = new ToDo
@@ -143,9 +166,7 @@ namespace PersonalTaskManager.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
-
-        //GET Edit ToDo 5
+        // GET: ToDo/Update/5
         public async Task<IActionResult> Update(int id)
         {
             var userId = _userManager.GetUserId(User);
@@ -153,7 +174,8 @@ namespace PersonalTaskManager.Controllers
 
             var isAdmin = User.IsInRole("Admin");
 
-            var query = _context.ToDos.AsQueryable();
+            var query = _context.ToDos
+                .Where(t => !t.IsDeleted);
 
             if (!isAdmin)
             {
@@ -171,40 +193,58 @@ namespace PersonalTaskManager.Controllers
                 Description = todo.Description,
                 DueDate = todo.DueDate,
                 CategoryId = todo.CategoryId,
-                Categories = _context.Categories.ToList(),
-                UserId = userId
+                Categories = await _context.Categories
+                    .Where(c => c.UserId == todo.UserId)
+                    .ToListAsync(),
+                UserId = todo.UserId,
+                IsCompleted = todo.IsCompleted
             };
 
             return View(viewModel);
         }
 
-        //POST Edit ToDo 5
+        // POST: ToDo/Update
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(ToDoUpdateViewModel viewModel)
         {
-            if (!ModelState.IsValid)
-            {
-                viewModel.Categories = _context.Categories.ToList();
-                return View(viewModel);
-            }
-
             var userId = _userManager.GetUserId(User);
             if (userId == null) return Unauthorized();
 
             var isAdmin = User.IsInRole("Admin");
 
-            var query = _context.ToDos.AsQueryable();
+            var query = _context.ToDos
+                .Where(t => !t.IsDeleted);
 
             if (!isAdmin)
             {
                 query = query.Where(t => t.UserId == userId);
             }
 
-            var todo = await _context.ToDos
-                .FirstOrDefaultAsync(t => t.Id == viewModel.Id && t.UserId == userId);
+            var todo = await query.FirstOrDefaultAsync(t => t.Id == viewModel.Id);
 
             if (todo == null) return NotFound();
+
+            var categoryExists = await _context.Categories
+                .AnyAsync(c =>
+                    c.Id == viewModel.CategoryId &&
+                    c.UserId == todo.UserId);
+
+            if (!categoryExists)
+            {
+                ModelState.AddModelError(
+                    nameof(viewModel.CategoryId),
+                    "Please select a valid category.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                viewModel.Categories = await _context.Categories
+                    .Where(c => c.UserId == todo.UserId)
+                    .ToListAsync();
+
+                return View(viewModel);
+            }
 
             todo.TaskName = viewModel.TaskName;
             todo.Description = viewModel.Description;
@@ -213,10 +253,11 @@ namespace PersonalTaskManager.Controllers
             todo.IsCompleted = viewModel.IsCompleted;
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 
-        //POST Delete ToDo 5
+        // POST: ToDo/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -226,7 +267,8 @@ namespace PersonalTaskManager.Controllers
 
             var isAdmin = User.IsInRole("Admin");
 
-            var query = _context.ToDos.AsQueryable();
+            var query = _context.ToDos
+                .Where(t => !t.IsDeleted);
 
             if (!isAdmin)
             {
@@ -236,14 +278,20 @@ namespace PersonalTaskManager.Controllers
             var todo = await query.FirstOrDefaultAsync(t => t.Id == id);
 
             if (todo == null) return NotFound();
+
             todo.DeletedAt = DateTime.UtcNow;
+            todo.DeletedByUserId = userId;
             todo.IsDeleted = true;
-            
+
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }
-
-
     }
 }
+
+
+
+
+
+

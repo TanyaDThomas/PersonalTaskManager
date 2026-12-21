@@ -2,6 +2,214 @@
 
 @{
     ViewData["Title"] = "ToDo Lists";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="static-gradient-border">
+    <div class="categories-container">
+        <div class="categories-header">
+            <h2>
+                <i class="fas fa-check-square" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>
+                ToDo Lists
+            </h2>
+            <a asp-action="Create" class="btn btn-primary-custom">
+                <i class="fas fa-plus"></i> Add New Task
+            </a>
+        </div>
+
+        <table class="category-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    @if (isAdmin)
+                    {
+                        <th>Owner</th>
+                    }
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var list in Model.Tasks)
+                {
+                    <tr>
+                        <td>
+                            <span class="category-name">
+                                <i class="fas fa-tasks" style="color: var(--accent-blue); font-size: 0.8rem; margin-right: 0.5rem;"></i>
+                                @list.TaskName
+                            </span>
+                        </td>
+
+                        <td>
+                            @if (list.Category != null)
+                            {
+                                <span class="task-category">@list.Category.Name</span>
+                            }
+                            else
+                            {
+                                <span class="task-category" style="opacity: 0.5;">Uncategorized</span>
+                            }
+                        </td>
+
+                        @if (isAdmin)
+                        {
+                            <td>
+                                @if (Model.OwnerEmails.TryGetValue(list.UserId, out var ownerEmail))
+                                {
+                                    @ownerEmail
+                                }
+                                else
+                                {
+                                    <span style="opacity: 0.5;">Unknown owner</span>
+                                }
+                            </td>
+                        }
+
+                        <td>
+                            @if (list.IsCompleted)
+                            {
+                                <span style="color: var(--accent-green);">✓ Complete</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--accent-yellow);">○ Incomplete</span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="Details" asp-controller="ToDo"
+                                   asp-route-id="@list.Id"
+                                   class="btn-action btn-details">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+
+                                <a asp-action="Update" asp-controller="ToDo"
+                                   asp-route-id="@list.Id"
+                                   class="btn-action btn-edit-todo">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+
+                                <form asp-action="Delete" asp-controller="ToDo"
+                                      asp-route-id="@list.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete this task?');">
+                                    <button type="submit" class="btn-action btn-delete-todo">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+@* @model PersonalTaskManager.ViewModels.ToDoIndexViewModel
+
+@{
+    ViewData["Title"] = "ToDo Lists";
+}
+
+<div class="static-gradient-border">
+    <div class="categories-container">
+        <div class="categories-header">
+            <h2>
+                <i class="fas fa-check-square" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>
+                ToDo Lists
+            </h2>
+            <a asp-action="Create" class="btn btn-primary-custom">
+                <i class="fas fa-plus"></i> Add New Task
+            </a>
+        </div>
+
+        <table class="category-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var list in Model.Tasks)
+                {
+                    <tr>
+                        <td>
+                            <span class="category-name">
+                                <i class="fas fa-tasks" style="color: var(--accent-blue); font-size: 0.8rem; margin-right: 0.5rem;"></i>
+                                @list.TaskName
+                            </span>
+                        </td>
+                        <td>
+                            @if (list.Category != null)
+                            {
+                                <span class="task-category">@list.Category.Name</span>
+                            }
+                            else
+                            {
+                                <span class="task-category" style="opacity: 0.5;">Uncategorized</span>
+                            }
+                        </td>
+                        <td>
+                            @if (list.IsCompleted)
+                            {
+                                <span style="color: var(--accent-green);">✓ Complete</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--accent-yellow);">○ Incomplete</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="Details" asp-controller="ToDo"
+                                       asp-route-id="@list.Id"
+                                       class="btn-action btn-details">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                                <a asp-action="Update" asp-controller="ToDo"
+                                       asp-route-id="@list.Id"
+                                       class="btn-action btn-edit-todo">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <form asp-action="Delete" asp-controller="ToDo"
+                                      asp-route-id="@list.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete this task?');">
+                                    <button type="submit" class="btn-action btn-delete-todo">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+ *@
+
+
+@* @model PersonalTaskManager.ViewModels.ToDoIndexViewModel
+
+@{
+    ViewData["Title"] = "ToDo Lists";
 }
 
 <h2>ToDo Lists</h2>
@@ -44,4 +252,4 @@
         }
     </tbody>
     <tfoot></tfoot> 
-</table>
+</table> *@

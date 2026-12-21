@@ -1,28 +1,218 @@
-﻿@using Microsoft.AspNetCore.Identity
-@inject SignInManager<IdentityUser> SignInManager
+﻿@* @using Microsoft.AspNetCore.Identity
+@inject SignInManager<> SignInManager
 
-<ul class="navbar-nav flex-grow-1">
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index">ToDo</a>
-    </li>
-    @if (SignInManager.IsSignedIn(User))
-    {
-        @* @if (User.IsInRole("Admin")) *@
-        
-            <li class="nav-item">
-                <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="Index">Category</a>
-            </li>
+
+<div class="gradient-divider"></div>
+    <ul class="navbar-nav flex-grow-1">
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="RecycleBin" asp-action="Index">RecycleBin</a>
+            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+            <i class="fas fa-tachometer-alt"></i> Home
+            </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index">
+            <i class="fas fa-tasks"></i> Tasks
+            </a>
+        </li>
+        @if (SignInManager.IsSignedIn(User))
+        {
+            @* @if (User.IsInRole("Admin")) *
+        
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="Index">Category</a>
+                </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="RecycleBin" asp-action="Index">RecycleBin</a>
+            </li>
 
    
-            <li class="nav-item">
-                <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index">Profile</a>
-            </li>
-    }
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index">Profile</a>
+                </li>
+        }
 
-</ul>
+    </ul>
+<div class="gradient-divider"></div> *@
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* SUPER GOOD VERSION
+
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<> SignInManager
+@inject UserManager<> UserManager
+
+<div class="sidebar-nav-wrapper">
+    <!-- Main Navigation -->
+    <ul class="navbar-nav flex-grow-1">
+        <li class="nav-item">
+            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-area="" asp-controller="ToDo" asp-action="Index">
+                <i class="fas fa-tasks"></i> All Tasks
+            </a>
+        </li>
+    </ul>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <!-- Categories Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-tags"></i> Categories
+            </div>
+            <ul class="navbar-nav">
+                @* This is where your dynamic categories would go *@
+                @* You'll need to inject your category service here *@
+                @* For now, showing static examples - replace with your dynamic data *@
+                
+                @* Example of dynamic categories - you would loop through user's categories *@
+                @*
+                @foreach (var category in await CategoryService.GetUserCategoriesAsync(UserManager.GetUserId(User)))
+                {
+                    <li class="nav-item category-item">
+                        <a class="nav-link" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-categoryId="@category.Id">
+                            <i class="fas fa-hashtag"></i> @category.Name
+                        </a>
+                    </li>
+                }
+                *
+                
+                <!-- Static examples for now -->
+                <li class="nav-item category-item">
+                    <a class="nav-link" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-categoryName="Work">
+                        <i class="fas fa-briefcase"></i> Work
+                    </a>
+                </li>
+                <li class="nav-item category-item">
+                    <a class="nav-link" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-categoryName="School">
+                        <i class="fas fa-graduation-cap"></i> School
+                    </a>
+                </li>
+                <li class="nav-item category-item">
+                    <a class="nav-link" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-categoryName="Personal">
+                        <i class="fas fa-user"></i> Personal
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Create New Category Button -->
+            <div class="create-category-btn">
+                <a asp-area="" asp-controller="Category" asp-action="Create" class="nav-link create-link">
+                    <i class="fas fa-plus-circle"></i> Create New Category
+                </a>
+            </div>
+        </div>
+
+        <!-- System Section with Recycle Bin -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-cog"></i> System
+            </div>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-controller="RecycleBin" asp-action="Index">
+                        <i class="fas fa-trash-alt"></i> Recycle Bin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-controller="Profile" asp-action="Index">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+    }
+</div> *@
+
+
+
+
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<div class="sidebar-nav-wrapper">
+    <!-- Main Navigation -->
+    <ul class="navbar-nav flex-grow-1">
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index">
+                <i class="fas fa-tasks"></i> All Tasks
+            </a>
+        </li>
+    </ul>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <!-- Categories Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-tags"></i> Categories
+            </div>
+            <ul class="navbar-nav">
+                @* Your original category items go here - they worked before *@
+                @* This is where your dynamic categories would appear *@
+                
+                <!-- Example: If your categories were hardcoded or dynamic, they go here -->
+                <li class="nav-item category-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-category="Work">
+                        <i class="fas fa-briefcase"></i> Work
+                    </a>
+                </li>
+                <li class="nav-item category-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-category="School">
+                        <i class="fas fa-graduation-cap"></i> School
+                    </a>
+                </li>
+                <li class="nav-item category-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="ToDo" asp-action="Index" asp-route-category="Personal">
+                        <i class="fas fa-user"></i> Personal
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Create New Category Button -->
+            <div class="create-category-btn">
+                <a class="nav-link text-dark create-link" asp-area="" asp-controller="Category" asp-action="Create">
+                    <i class="fas fa-plus-circle"></i> Create New Category
+                </a>
+            </div>
+        </div>
+
+        <!-- System Section with Recycle Bin -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-cog"></i> System
+            </div>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="RecycleBin" asp-action="Index">
+                        <i class="fas fa-trash-alt"></i> Recycle Bin
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+    }
+</div>

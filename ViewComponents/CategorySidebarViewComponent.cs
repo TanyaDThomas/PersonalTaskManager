@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PersonalTaskManager.Data;
 using Microsoft.EntityFrameworkCore;
+using PersonalTaskManager.Infrastructure.Data;
 
 namespace PersonalTaskManager.ViewComponents
 {

@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using PersonalTaskManager.Models;
+using PersonalTaskManager.ViewModels;
 using System.Diagnostics;
 
 namespace PersonalTaskManager.Controllers

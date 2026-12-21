@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
-using PersonalTaskManager.Models;
+using PersonalTaskManager.Domain;
 
 namespace PersonalTaskManager.ViewModels
 {

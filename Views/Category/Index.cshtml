@@ -1,4 +1,4 @@
-﻿@model IEnumerable<PersonalTaskManager.Models.Category>
+﻿@* @model IEnumerable<PersonalTaskManager.Domain.Category>
 
 @{
     ViewData["Title"] = "List of Categories";
@@ -9,6 +9,7 @@
 
 <p><a asp-action="Create" class="btn btn-primary">Add New Category</a></p>
 
+<div class="content-body task-card neon-border">
 <table class="table table-striped">
     <tr>
         <th>Category</th>
@@ -24,9 +25,86 @@
                       asp-route-id="@category.Id"
                       method="post"
                       class="d-inline">
-                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    <button type="submit" class="btn btn-sm neon-border-high">Delete</button>
                 </form>
             </td>
     </tr>
 }
-</table>
+</table> *@
+
+
+
+@model IEnumerable<PersonalTaskManager.Domain.Category>
+
+@{
+    ViewData["Title"] = "List of Categories";
+}
+
+<div class="static-gradient-border">
+    <div class="categories-container">
+        <div class="categories-header">
+            <h2>
+                <i class="fas fa-tags" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>
+                Categories
+            </h2>
+            <a asp-action="Create" class="btn btn-primary-custom">
+                <i class="fas fa-plus"></i> Add New Category
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <p>No categories yet. Create your first category!</p>
+                <a asp-action="Create" class="btn btn-primary-custom" style="margin-top: 1rem;">
+                    <i class="fas fa-plus"></i> Create Category
+                </a>
+            </div>
+        }
+        else
+        {
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th style="width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="category-name">
+                                    <i class="fas fa-hashtag" style="color: var(--accent-blue); font-size: 0.8rem; margin-right: 0.5rem;"></i>
+                                    @category.Name
+                                </span>
+                            </td>
+                            <td>
+                               
+                                <form asp-action="Delete" asp-controller="Category"
+                                      asp-route-id="@category.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                    <button type="submit" class="btn-custom btn-delete">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add confirmation for delete (already handled by onsubmit)
+    </script>
+}
+
+

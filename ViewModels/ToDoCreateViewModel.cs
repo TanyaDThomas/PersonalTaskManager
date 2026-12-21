@@ -1,4 +1,4 @@
-﻿using PersonalTaskManager.Models;
+﻿using PersonalTaskManager.Domain;
 
 namespace PersonalTaskManager.ViewModels
 {
@@ -10,5 +10,9 @@ namespace PersonalTaskManager.ViewModels
 
         public int CategoryId { get; set; }
         public List<Category> Categories { get; set; } = new List<Category>();
+
+        public bool IsCompleted { get; set; }
+        public string? UserId { get; set; }
+
     }
 }

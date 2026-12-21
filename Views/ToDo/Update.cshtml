@@ -1,4 +1,4 @@
-﻿@model PersonalTaskManager.ViewModels.ToDoUpdateViewModel
+﻿@* @model PersonalTaskManager.ViewModels.ToDoUpdateViewModel
 
 @{
     ViewData["Title"] = "Update a ToDo List";
@@ -53,6 +53,81 @@
         <a asp-action="Index" class="btn btn-secondary">Cancel</a>
     </div>
 </form>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+} *@
+
+
+@model PersonalTaskManager.ViewModels.ToDoUpdateViewModel
+
+@{
+    ViewData["Title"] = "Update a ToDo List";
+}
+
+<div class="static-gradient-border">
+    <div class="categories-container" style="max-width: 600px; margin: 0 auto;">
+        <div class="categories-header">
+            <h2>
+                <i class="fas fa-edit" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>
+                Update @Model.TaskName
+            </h2>
+        </div>
+
+        <form asp-action="Update" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label asp-for="TaskName" class="form-label" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">Task Name</label>
+                <input asp-for="TaskName" class="form-control" style="width: 100%; padding: 0.75rem; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary);" />
+                <span asp-validation-for="TaskName" class="text-danger" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label asp-for="CategoryId" class="form-label" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">Category</label>
+                <select asp-for="CategoryId"
+                        asp-items="@(new SelectList(Model.Categories, "Id", "Name"))"
+                        class="form-control"
+                        style="width: 100%; padding: 0.75rem; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary);">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label asp-for="Description" class="form-label" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" style="width: 100%; padding: 0.75rem; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit;"></textarea>
+                <span asp-validation-for="Description" class="text-danger" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+                <label asp-for="DueDate" class="form-label" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">Due Date</label>
+                <input asp-for="DueDate" class="form-control" type="date" style="width: 100%; padding: 0.75rem; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary);" />
+                <span asp-validation-for="DueDate" class="text-danger" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <div class="form-check" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input asp-for="IsCompleted" class="form-check-input" style="width: 18px; height: 18px; cursor: pointer;" />
+                    <label asp-for="IsCompleted" class="form-check-label" style="color: var(--text-primary); cursor: pointer;">Completed</label>
+                </div>
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary-custom">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a asp-action="Index" class="btn-action" style="background-color: var(--hover-bg); color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
 
 @section Scripts
 {

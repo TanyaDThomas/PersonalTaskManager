@@ -53,7 +53,7 @@ This project was built as a learning exercise and helped me understand:
 - Role-based authorization (User vs Admin)
 - MVC architecture and separation of concerns
 - Entity Framework Core relationships and queries
-- Working with ViewModels
+- Working with View
 - Partial Views for reusable UI components (sidebar navigation)
 - ViewComponents (for dynamic UI sections)
 - Soft delete patterns (Recycle Bin implementation)

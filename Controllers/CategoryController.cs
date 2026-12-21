@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PersonalTaskManager.Contracts;
-using PersonalTaskManager.Data;
-using PersonalTaskManager.Models;
+using PersonalTaskManager.Application.Contracts;
 using Microsoft.AspNetCore.Identity;
 using SQLitePCL;
+using PersonalTaskManager.Domain;
+using PersonalTaskManager.Infrastructure.Data;
 
 namespace PersonalTaskManager.Controllers
 {

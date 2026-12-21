@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
-using PersonalTaskManager.Contracts;
-using PersonalTaskManager.Customs;
-using PersonalTaskManager.Data;
-using PersonalTaskManager.Services;
+using PersonalTaskManager.Application.Contracts;
+using PersonalTaskManager.Application.Services;
+using PersonalTaskManager.Infrastructure.Customs;
+using PersonalTaskManager.Infrastructure.Data;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,10 +17,20 @@ builder.Services.AddDbContext<TaskManagerDbContext>(options => options.UseSqlSer
 
 
 //Identity
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
-    options.SignIn.RequireConfirmedAccount=false)
-    .AddEntityFrameworkStores<TaskManagerDbContext>()
-    .AddDefaultTokenProviders();
+builder.Services.AddIdentity<
+    Microsoft.AspNetCore.Identity.IdentityUser,
+    IdentityRole>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.DefaultLockoutTimeSpan =
+        TimeSpan.FromMinutes(15);
+    options.Lockout.AllowedForNewUsers = true;
+})
+.AddEntityFrameworkStores<TaskManagerDbContext>()
+.AddDefaultTokenProviders();
+
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -39,14 +51,27 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IToDoQueryService, ToDoQueryService>();
 builder.Services.AddScoped<IToDoService, ToDoService>();
 
+
+
 //Email
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 
 builder.Services.AddRazorPages();
 
+//Seed
 builder.Services.AddScoped<CategorySeedService>();
+builder.Services.AddScoped<IdentitySeedService>();
 
 var app = builder.Build();
+
+// Run Seed
+using (var scope = app.Services.CreateScope())
+{
+    var identitySeedService = scope.ServiceProvider
+        .GetRequiredService<IdentitySeedService>();
+
+    await identitySeedService.SeedRolesAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

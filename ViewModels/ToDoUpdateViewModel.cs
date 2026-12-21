@@ -1,4 +1,4 @@
-﻿using PersonalTaskManager.Models;
+﻿using PersonalTaskManager.Domain;
 
 namespace PersonalTaskManager.ViewModels
 {

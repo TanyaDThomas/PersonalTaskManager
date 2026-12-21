@@ -1,4 +1,4 @@
-﻿@model IEnumerable<PersonalTaskManager.ViewModels.RecycleBinViewModel>
+﻿@* @model IEnumerable<PersonalTaskManager.ViewModels.RecycleBinViewModel>
 
 @{
     ViewData["Title"] = "Recycle Bin";
@@ -47,4 +47,133 @@
        
     </tbody>
     <tfoot></tfoot>
-</table>
+</table> *@
+
+
+@model IEnumerable<PersonalTaskManager.ViewModels.RecycleBinViewModel>
+
+@{
+    ViewData["Title"] = "Recycle Bin";
+}
+
+<div class="static-gradient-border">
+    <div class="categories-container">
+        <div class="categories-header">
+            <h2>
+                <i class="fas fa-trash-alt" style="color: #ef4444; margin-right: 0.5rem;"></i>
+                Recycle Bin
+            </h2>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="fas fa-trash-restore"></i>
+                <p>Recycle bin is empty. Deleted tasks will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Deleted On</th>
+                        <th>Days Since</th>
+                        <th style="width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="task-name-gradient" style="background: linear-gradient(135deg, #fff, #ef4444); -webkit-background-clip: text; background-clip: text;">
+                                    <i class="fas fa-tasks" style="color: #ef4444; font-size: 0.8rem; margin-right: 0.5rem;"></i>
+                                    @item.TaskName
+                                </span>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.Description) && item.Description.Length > 50)
+                                {
+                                    <span title="@item.Description">@item.Description.Substring(0, 50)...</span>
+                                }
+                                else
+                                {
+                                    <span>@item.Description</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Category != null)
+                                {
+                                    <span class="task-category">@item.Category.Name</span>
+                                }
+                                else
+                                {
+                                    <span class="task-category" style="opacity: 0.5;">Uncategorized</span>
+                                }
+                            </td>
+                            <td>
+                                <span style="color: var(--text-secondary); font-size: 0.8rem;">
+                                    @(item.DeletedAt?.ToString("MMM dd, yyyy") ?? "Unknown")
+                                </span>
+                            </td>
+                            <td>
+                                @{
+                                    string badgeColor;
+                                    string badgeBg;
+                                    if (item.DaysSinceDeleted <= 7)
+                                    {
+                                        badgeColor = "var(--accent-yellow)";
+                                        badgeBg = "rgba(245, 158, 11, 0.2)";
+                                    }
+                                    else if (item.DaysSinceDeleted <= 30)
+                                    {
+                                        badgeColor = "var(--accent-blue)";
+                                        badgeBg = "rgba(59, 130, 246, 0.2)";
+                                    }
+                                    else
+                                    {
+                                        badgeColor = "#ef4444";
+                                        badgeBg = "rgba(239, 68, 68, 0.2)";
+                                    }
+                                }
+                                <span class="status-badge" style="background-color: @badgeBg; color: @badgeColor;">
+                                    <i class="fas fa-calendar-day"></i> @item.DaysSinceDeleted days
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form asp-action="Restore" asp-controller="RecycleBin" method="post" class="d-inline" onsubmit="return confirm('Restore this task?');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn-action btn-restore">
+                                            <i class="fas fa-trash-restore"></i> Restore
+                                        </button>
+                                    </form>
+                                    <form asp-action="Delete" asp-controller="RecycleBin" method="post" class="d-inline" onsubmit="return confirm('Permanently delete this task? This cannot be undone.');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn-action btn-permanent-delete">
+                                            <i class="fas fa-trash-alt"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                @if (Model.Any())
+                {
+                    <tfoot>
+                        <tr>
+                            <td colspan="6" style="padding: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.8rem;">
+                                <i class="fas fa-info-circle"></i> Tasks are automatically deleted after 30 days
+                            </td>
+                        </tr>
+                    </tfoot>
+                }
+            </table>
+        }
+    </div>
+</div>
