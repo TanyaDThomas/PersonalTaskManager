@@ -125,6 +125,89 @@ The application will start using the configured development environment.
 
 ![Architecture](./Screenshots/mermaid-diagram.png) 
 
+
+
+## Database Relationship Diagram
+
+The database uses Entity Framework Core with SQL Server. The diagram shows the relationships between tasks, categories, and ASP.NET Core Identity tables.
+
+```mermaid
+erDiagram
+    Category ||--o{ ToDo : contains
+
+    AspNetUsers ||--o{ AspNetUserClaims : has
+    AspNetUsers ||--o{ AspNetUserLogins : has
+    AspNetUsers ||--o{ AspNetUserTokens : has
+    AspNetUsers ||--o{ AspNetUserRoles : assigned
+    AspNetRoles ||--o{ AspNetUserRoles : includes
+    AspNetRoles ||--o{ AspNetRoleClaims : has
+
+    Category {
+        int Id PK
+        string Name
+        string UserId
+        bool IsDefault
+    }
+
+    ToDo {
+        int Id PK
+        string TaskName
+        string Description
+        datetime DueDate
+        int CategoryId FK
+        string UserId
+        bool IsCompleted
+        bool IsDeleted
+        datetime DeletedAt
+        string DeletedByUserId
+    }
+
+    AspNetUsers {
+        string Id PK
+        string UserName
+        string Email
+        string PasswordHash
+    }
+
+    AspNetRoles {
+        string Id PK
+        string Name
+    }
+
+    AspNetUserRoles {
+        string UserId PK, FK
+        string RoleId PK, FK
+    }
+
+    AspNetUserClaims {
+        int Id PK
+        string UserId FK
+        string ClaimType
+        string ClaimValue
+    }
+
+    AspNetUserLogins {
+        string LoginProvider PK
+        string ProviderKey PK
+        string UserId FK
+    }
+
+    AspNetUserTokens {
+        string UserId PK, FK
+        string LoginProvider PK
+        string Name PK
+    }
+
+    AspNetRoleClaims {
+        int Id PK
+        string RoleId FK
+        string ClaimType
+        string ClaimValue
+    }
+```
+
+
+
 ## License
 
 See the [LICENSE](./LICENSE) file.
