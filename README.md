@@ -64,15 +64,15 @@ The application is organized by responsibility:
 
 | Login | Task Dashboard |
 |---|---|
-| ![Login Page](./Screenshots/LoginPage.png) | ![Task Dashboard](./Screenshots/TodoPage.png) |
+| ![Login Page](./Screenshots/login.png) | ![Dashboard](./Screenshots/dashboard.png) |
 
 | Task Details | Categories |
 |---|---|
-| ![Task Details](./Screenshots/DetailsPage.png) | ![Categories](./Screenshots/CategoryPage.png) |
+| ![Task Details](./Screenshots/tasks.png) | ![Categories](./Screenshots/details.png) |
 
-| Recycle Bin |
-|---|
-| ![Recycle Bin](./Screenshots/RecycleBin.png) |
+| Categories | Recycle Bin |
+|---|---|
+| ![Recycle Bin](./Screenshots/categories.png) | ![Recycle Bin](./Screenshots/recycle.png) |
 
 ## Getting Started
 
