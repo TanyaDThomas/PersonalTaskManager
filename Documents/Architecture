@@ -1,0 +1,53 @@
+
+flowchart TB
+    User["User / Administrator"]
+
+    subgraph Presentation["Presentation Layer"]
+        MVC["ASP.NET Core MVC"]
+        Controllers["MVC Controllers<br/>ToDo · Category · RecycleBin"]
+        Views["Razor Views"]
+        IdentityUI["ASP.NET Core Identity UI"]
+        ViewModels["ViewModels"]
+        Components["ViewComponents"]
+    end
+
+    subgraph Application["Application Services"]
+        Contracts["Service Contracts"]
+        Services["Task and Category Services"]
+        Seed["Identity and Category Seed Services"]
+    end
+
+    subgraph Infrastructure["Infrastructure"]
+        DbContext["TaskManagerDbContext"]
+        Identity["ASP.NET Core Identity<br/>UserManager / RoleManager"]
+        Email["EmailSender"]
+        Migrations["EF Core Migrations"]
+    end
+
+    subgraph Domain["Domain"]
+        Entities["ToDo and Category Entities"]
+    end
+
+    Database[("SQL Server Database")]
+
+    User --> MVC
+    MVC --> Controllers
+    MVC --> IdentityUI
+    Controllers --> Views
+    Controllers --> ViewModels
+    Views --> Components
+
+    Controllers -->|"Direct database access"| DbContext
+    Controllers --> Identity
+
+    Contracts -.-> Services
+    Services --> DbContext
+    Seed --> DbContext
+    Seed --> Identity
+    IdentityUI --> Identity
+    IdentityUI --> Email
+
+    DbContext --> Entities
+    DbContext --> Database
+    Identity --> Database
+    Migrations -.-> Database
