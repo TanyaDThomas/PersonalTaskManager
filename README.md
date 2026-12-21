@@ -123,8 +123,7 @@ The application will start using the configured development environment.
 
 ## Architecture
 
-|---|---|
-| ![Architecture](./Screenshots/mermaid-diagram.png) | ![Task Dashboard](./Screenshots/TodoPage.png) |
+![Architecture](./Screenshots/mermaid-diagram.png) 
 
 ## License
 
