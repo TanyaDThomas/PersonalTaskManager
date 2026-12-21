@@ -218,3 +218,5 @@ See the [LICENSE](./LICENSE) file.
 
 - [GitHub Profile](https://github.com/TanyaDThomas)
 - [Personal Portfolio](https://www.tanyadthomas.com/)
+- [LinkedIn](https://www.linkedin.com/in/tanya-d-thomas)
+
