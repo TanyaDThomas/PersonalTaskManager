@@ -1,141 +1,140 @@
-# Personal Task Manager (ASP.NET Core MVC)
+# Personal Task Manager
 
-A simple personal task management web application built as a practice project to practice ASP.NET Core MVC and Entity Framework Core with SQL Server and learn Identity authentication and role-based authorization..
+An ASP.NET Core MVC application for managing personal tasks and categories, with user authentication, role-based access, and task recovery through a Recycle Bin.
 
-This project allows users to manage their own tasks and categories, while providing an admin view for moderation.
+Users can organize their tasks, track completion, and manage their own categories. Administrators have additional access to view and manage tasks across the application.
 
----
+## Features
 
-## 🚀 Features
+### User Accounts and Access
+- User registration and login using ASP.NET Core Identity
+- Role-based authorization for Users and Administrators
+- Account management through ASP.NET Core Identity UI
 
-### 👤 User Features
-- Register and log in using ASP.NET Core Identity
-- Create, edit, and delete personal to-do tasks
-- Assign tasks to custom categories
-- Create personal categories for organization
-- Soft delete tasks (Recycle Bin system)
+### Task Management
+- Create, view, edit, and delete tasks
+- Assign tasks to personal categories
+- Track task completion and due dates
+- User-specific task access
+
+### Category Management
+- Create and manage personal categories
+- Organize tasks by category
+- Dynamic category sidebar navigation
+
+### Recycle Bin
+- Soft-delete tasks instead of immediately removing them from the database
+- View tasks deleted by the current user
 - Restore deleted tasks
-- Permanently delete tasks from Recycle Bin
-- Sidebar navigation for quick access to categories and task views
+- Permanently delete tasks
+- Track who deleted a task
 
-### 🛠 Admin Features
-- Admin role-based access control
-- View all users’ tasks across the system
-- Moderation capability for managing content
+### Administrator Features
+- View tasks across users
+- Manage tasks for moderation
+- Role-based access to administrative functionality
 
----
+## Technology Stack
 
-## 🗑 Recycle Bin System
-- Tasks are not immediately deleted from the database
-- Soft-deleted tasks are moved to a Recycle Bin view
-- Users can:
-  - Restore tasks
-  - Permanently delete tasks
+| Category | Technologies |
+|---|---|
+| Language | C# |
+| Framework | .NET 10, ASP.NET Core MVC |
+| Authentication | ASP.NET Core Identity |
+| Data Access | Entity Framework Core 10 |
+| Database | Microsoft SQL Server |
+| Frontend | Razor Views, HTML, CSS, JavaScript |
+| UI | Bootstrap, jQuery |
+| Configuration | .NET User Secrets |
 
----
+## Project Organization
 
-## 🧱 Built With
+The application is organized by responsibility:
 
-- ASP.NET Core MVC
-- ASP.NET Core Identity
-- Entity Framework Core
-- SQL Server
-- C#
-- Razor Views
+- **Application** – Service contracts, service implementations, DTOs, and seed services.
+- **Domain** – Core application entities, including tasks and categories.
+- **Infrastructure** – Entity Framework Core database context, migrations, and email implementation.
+- **Controllers** – MVC controllers responsible for handling application requests.
+- **ViewModels** – Models used to pass data between controllers and views.
+- **Views** – Razor views for the application interface.
+- **Areas/Identity** – Identity pages for authentication and account management.
+- **ViewComponents** – Reusable components for dynamic UI elements.
 
----
+## Screenshots
 
-## 📚 What I Learned
+| Login | Task Dashboard |
+|---|---|
+| ![Login Page](./Screenshots/LoginPage.png) | ![Task Dashboard](./Screenshots/TodoPage.png) |
 
-This project was built as a learning exercise and helped me understand:
+| Task Details | Categories |
+|---|---|
+| ![Task Details](./Screenshots/DetailsPage.png) | ![Categories](./Screenshots/CategoryPage.png) |
 
-- ASP.NET Core Identity authentication system
-- Role-based authorization (User vs Admin)
-- MVC architecture and separation of concerns
-- Entity Framework Core relationships and queries
-- Working with View
-- Partial Views for reusable UI components (sidebar navigation)
-- ViewComponents (for dynamic UI sections)
-- Soft delete patterns (Recycle Bin implementation)
-- Passing data between controllers and views effectively
+| Recycle Bin |
+|---|
+| ![Recycle Bin](./Screenshots/RecycleBin.png) |
 
----
+## Getting Started
 
-## 🧭 UI Structure
+### Prerequisites
 
-- Sidebar navigation for:
-  - Categories
-  - Task lists
-  - Add new category button
-- Main task views (Index, Details, Create, Edit)
-- Recycle Bin section for deleted tasks
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Microsoft SQL Server
+- Visual Studio 2026 or another .NET-compatible IDE
 
----
+### 1. Clone the Repository
 
-## ⚙️ Setup Instructions
+```bash
+git clone https://github.com/TanyaDThomas/PersonalTaskManager.git
+cd PersonalTaskManager
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/PersonalTaskManager.git
-2. Update the connection string in appsettings.json:
+### 2. Configure the Database Connection
 
-"ConnectionStrings": {
-  "DefaultConnection": "your-sql-server-connection-string"
-}
+The application uses .NET User Secrets to store the local database connection string rather than committing it to source control.
 
-3. Apply migrations:
+From the directory containing `PersonalTaskManager.csproj`, run:
 
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=TaskManagerDb;Trusted_Connection=True;TrustServerCertificate=True;"
+```
+
+Update the connection string as needed for your SQL Server installation.
+
+### 3. Apply Database Migrations
+
+```bash
 dotnet ef database update
+```
 
-4. Run the project:
+If the Entity Framework CLI is not installed, install it first:
 
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+### 4. Run the Application
+
+```bash
 dotnet run
+```
 
----
+The application will start using the configured development environment.
 
-## 🔐 Default Roles
-User: Can manage their own tasks and categories
-Admin: Can view all tasks for moderation
+## Architecture
 
----
+An architecture diagram and database relationship diagram will be added here to document the application's structure and data relationships.
 
-## 📌 Notes
-This is a learning project and not intended for production use
-Focus was on backend logic and ASP.NET Core fundamentals rather than UI/UX design
+## License
 
----
-
-## 📷 Screenshots
-
-| Dashboard | Create Task | Categories |
-|----------|------------|------------|
-| ![img1](./Screenshots/LoginPage.png) | ![img2](./Screenshots/DetailsPage.png) | ![img3](/Screenshots/TodoPage.png) |
-
-| Recycle Bin | Task Details |
-|------------|-------------|
-| ![img4](/Screenshots/RecycleBin.png) | ![img5](/Screenshots/CategoryPage.png) |
-
----
-
-## 🧠 Future Improvements
-Improve UI/UX design (Bootstrap or Tailwind styling)
-Add task filtering and search
-Add due date reminders/notifications
-Improve category management UI
-Pagination for large task lists
-API version of the project
-
----
-
-## 📄 License
-
-This project is for educational purposes.
-
----
+See the [LICENSE](./LICENSE) file.
 
 ## Author
 
 **Tanya Thomas**
-- GitHub: [@TanyaDThomas](https://github.com/TanyaDThomas)
 
----
+- [GitHub Profile](https://github.com/TanyaDThomas)
+- [Personal Portfolio](https://www.tanyadthomas.com/)
+
+
+
