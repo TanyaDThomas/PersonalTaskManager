@@ -1,25 +1,55 @@
 @page
 @model Disable2faModel
+
 @{
-    ViewData["Title"] = "Disable two-factor authentication (2FA)";
+    ViewData["Title"] = "Disable Two-Factor Authentication";
     ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
-<partial name="_StatusMessage" for="StatusMessage" />
-<h3>@ViewData["Title"]</h3>
+<div class="account-profile disable-2fa-card">
 
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>This action only disables 2FA.</strong>
-    </p>
-    <p>
-        Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key
-        used in an authenticator app you should <a asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
-    </p>
-</div>
+    <div class="account-profile-header">
+        <div class="login-icon delete-data-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
 
-<div>
+        <h2>Disable Two-Factor Authentication</h2>
+        <p>Review the security implications before disabling this feature.</p>
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <div class="disable-2fa-warning">
+        <div class="disable-2fa-warning-heading">
+            <i class="fas fa-exclamation-triangle"></i>
+            Security Warning
+        </div>
+
+        <p>
+            Disabling two-factor authentication removes an additional layer
+            of protection from your account.
+        </p>
+
+        <p>
+            <strong>This action only disables 2FA.</strong>
+            It does not change the keys used in authenticator apps.
+            If you want to change your authenticator key, you should
+            <a asp-page="./ResetAuthenticator">reset your authenticator keys</a>.
+        </p>
+    </div>
+
     <form method="post">
-        <button class="btn btn-danger" type="submit">Disable 2FA</button>
+        <button class="delete-account-button" type="submit">
+            <i class="fas fa-shield-alt"></i>
+            Disable Two-Factor Authentication
+        </button>
     </form>
+
+    <div class="delete-cancel">
+        <a asp-page="./TwoFactorAuthentication">
+            <i class="fas fa-arrow-left"></i>
+            Keep Two-Factor Authentication Enabled
+        </a>
+    </div>
+
 </div>

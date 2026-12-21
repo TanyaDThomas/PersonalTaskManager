@@ -1,26 +1,57 @@
+
 @page
 @model ResendEmailConfirmationModel
+
 @{
-    ViewData["Title"] = "Resend email confirmation";
+    ViewData["Title"] = "Resend Email Confirmation";
 }
 
-<h1>@ViewData["Title"]</h1>
-<h2>Enter your email.</h2>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form method="post">
-            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email" class="form-label"></label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
+<div class="login-page">
+    <div class="login-card resend-confirmation-card">
+
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fas fa-envelope-open-text"></i>
             </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Resend</button>
+            <h1>Resend Confirmation</h1>
+            <p>Need another confirmation email? Enter your email address below and we'll send you a new confirmation link.</p>
+        </div>
+
+        <form method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"
+                 role="alert"></div>
+
+            <div class="form-floating mb-4">
+                <input asp-for="Input.Email"
+                       class="form-control login-input"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email address</label>
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="login-button">
+                Resend Confirmation
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
         </form>
+
+        <div class="login-register">
+            <a asp-page="./Login">
+                <i class="fas fa-arrow-left"></i>
+                Back to Sign In
+            </a>
+        </div>
+
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+

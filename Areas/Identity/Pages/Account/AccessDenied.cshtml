@@ -1,10 +1,32 @@
 ﻿@page
 @model AccessDeniedModel
+
 @{
-    ViewData["Title"] = "Access denied";
+    ViewData["Title"] = "Access Denied";
 }
 
-<header>
-    <h1 class="text-danger">@ViewData["Title"]</h1>
-    <p class="text-danger">You do not have access to this resource.</p>
-</header>
+<div class="login-page">
+    <div class="login-card access-denied-card">
+
+        <div class="login-header">
+            <div class="login-icon access-denied-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+
+            <h1>Access Denied</h1>
+            <p>You don't have permission to access this page or resource.</p>
+        </div>
+
+        <div class="access-denied-message">
+            <p>
+                If you believe this is a mistake, please contact an administrator.
+            </p>
+        </div>
+
+        <a asp-page="/Index" asp-area="" class="login-button">
+            Return to Home
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+</div>

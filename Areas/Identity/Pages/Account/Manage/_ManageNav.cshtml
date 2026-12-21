@@ -1,15 +1,66 @@
+
+
 @inject SignInManager<IdentityUser> SignInManager
+
 @{
-    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+    var hasExternalLogins =
+        (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
-<ul class="nav nav-pills flex-column">
-    <li class="nav-item"><a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">Profile</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email">Email</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">Password</a></li>
+
+<div class="manage-nav-heading">
+    <i class="fas fa-user-shield"></i>
+    Account Menu
+</div>
+
+<ul class="manage-nav">
+    <li>
+        <a class="@ManageNavPages.IndexNavClass(ViewContext)"
+           asp-page="./Index">
+            <i class="fas fa-user"></i>
+            Profile
+        </a>
+    </li>
+
+    <li>
+        <a class="@ManageNavPages.EmailNavClass(ViewContext)"
+           asp-page="./Email">
+            <i class="fas fa-envelope"></i>
+            Email
+        </a>
+    </li>
+
+    <li>
+        <a class="@ManageNavPages.ChangePasswordNavClass(ViewContext)"
+           asp-page="./ChangePassword">
+            <i class="fas fa-lock"></i>
+            Password
+        </a>
+    </li>
+
     @if (hasExternalLogins)
     {
-        <li id="external-logins" class="nav-item"><a id="external-login" class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">External logins</a></li>
+        <li>
+            <a class="@ManageNavPages.ExternalLoginsNavClass(ViewContext)"
+               asp-page="./ExternalLogins">
+                <i class="fas fa-link"></i>
+                External Logins
+            </a>
+        </li>
     }
-    <li class="nav-item"><a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">Two-factor authentication</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">Personal data</a></li>
+
+    <li>
+        <a class="@ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)"
+           asp-page="./TwoFactorAuthentication">
+            <i class="fas fa-shield-halved"></i>
+            Two-Factor Authentication
+        </a>
+    </li>
+
+    <li>
+        <a class="@ManageNavPages.PersonalDataNavClass(ViewContext)"
+           asp-page="./PersonalData">
+            <i class="fas fa-database"></i>
+            Personal Data
+        </a>
+    </li>
 </ul>

@@ -1,38 +1,70 @@
 @page
 @model LoginWith2faModel
+
 @{
-    ViewData["Title"] = "Two-factor authentication";
+    ViewData["Title"] = "Two-Factor Authentication";
 }
 
-<h1>@ViewData["Title"]</h1>
-<hr />
-<p>Your login is protected with an authenticator app. Enter your authenticator code below.</p>
-<div class="row">
-    <div class="col-md-4">
-        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
-            <input asp-for="RememberMe" type="hidden" />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" />
-                <label asp-for="Input.TwoFactorCode" class="form-label"></label>
-                <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+<div class="login-page">
+    <div class="login-card two-factor-login-card">
+
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fas fa-shield-halved"></i>
             </div>
-            <div class="checkbox mb-3">
-                <label asp-for="Input.RememberMachine" class="form-label">
-                    <input asp-for="Input.RememberMachine" />
-                    @Html.DisplayNameFor(m => m.Input.RememberMachine)
+
+            <h1>Verify Your Identity</h1>
+            <p>Your account is protected with two-factor authentication. Enter your authenticator code below.</p>
+        </div>
+
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+
+            <input asp-for="RememberMe" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"
+                 role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.TwoFactorCode"
+                       class="form-control login-input"
+                       autocomplete="one-time-code"
+                       placeholder="Authenticator code"
+                       aria-required="true" />
+
+                <label asp-for="Input.TwoFactorCode">Authenticator Code</label>
+
+                <span asp-validation-for="Input.TwoFactorCode"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="remember-label mb-4">
+                <input asp-for="Input.RememberMachine"
+                       class="form-check-input" />
+                <label asp-for="Input.RememberMachine">
+                    Remember this device
                 </label>
             </div>
-            <div>
-                <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-            </div>
+
+            <button type="submit" class="login-button">
+                Verify and Sign In
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
         </form>
+
+        <div class="login-register">
+            <p>Don't have access to your authenticator device?</p>
+            <a id="recovery-code-login"
+               asp-page="./LoginWithRecoveryCode"
+               asp-route-returnUrl="@Model.ReturnUrl">
+                <i class="fas fa-key"></i>
+                Use a Recovery Code
+            </a>
+        </div>
+
     </div>
 </div>
-<p>
-    Don't have access to your authenticator device? You can
-    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">log in with a recovery code</a>.
-</p>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -2,57 +2,6 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-@*     <ul class="navbar-nav">
-        @if (SignInManager.IsSignedIn(User))
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" href="#">Hello @User.Identity?.Name</a>
-        </li>
-        <li class="nav-item">
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-RetureUrl="@Url.Action("Index","Home", new {area=""})">
-                <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-            </form>
-        </li>
-    }
-    else
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-        </li>
-    }
-</ul> *@
-
-
-@* @using Microsoft.AspNetCore.Identity
-@inject SignInManager<> SignInManager *@
-
-@* @if (SignInManager.IsSignedIn(User))
-{
-    <div class="user-info">
-        <i class="fas fa-user-circle"></i>
-        <span>@User.Identity?.Name</span>
-        <form asp-area="Identity" asp-page="/Account/Logout" method="post" id="logoutForm">
-            <button type="submit" class="logout-btn">Logout</button>
-        </form>
-    </div>
-}
-else
-{
-    <div class="auth-links">
-        <a asp-area="Identity" asp-page="/Account/Register">Register</a>
-        <span>|</span>
-        <a asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </div>
-} *@
-
-
-@* 
-
-@using Microsoft.AspNetCore.Identity
-@inject SignInManager<> SignInManager *@
 
 @if (SignInManager.IsSignedIn(User))
 {

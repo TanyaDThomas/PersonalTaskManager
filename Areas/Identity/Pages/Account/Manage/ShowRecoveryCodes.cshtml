@@ -1,25 +1,67 @@
 @page
 @model ShowRecoveryCodesModel
+
 @{
-    ViewData["Title"] = "Recovery codes";
-    ViewData["ActivePage"] = "TwoFactorAuthentication";
+    ViewData["Title"] = "Recovery Codes";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
-<partial name="_StatusMessage" for="StatusMessage" />
-<h3>@ViewData["Title"]</h3>
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>Put these codes in a safe place.</strong>
-    </p>
-    <p>
-        If you lose your device and don't have the recovery codes you will lose access to your account.
-    </p>
-</div>
-<div class="row">
-    <div class="col-md-12">
+<div class="account-profile show-recovery-codes-card">
+
+    <div class="account-profile-header">
+        <div class="login-icon">
+            <i class="fas fa-key"></i>
+        </div>
+
+        <h2>Your Recovery Codes</h2>
+        <p>Save these codes somewhere secure in case you lose access to your authenticator app.</p>
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <div class="show-recovery-warning">
+        <div class="show-recovery-warning-heading">
+            <i class="fas fa-exclamation-triangle"></i>
+            Important: Keep These Codes Safe
+        </div>
+
+        <p>
+            Each recovery code can only be used once. If you lose your
+            authenticator device and don't have these codes, you may lose
+            access to your account.
+        </p>
+
+        <p>
+            Store them somewhere private and secure. Do not share them
+            with anyone.
+        </p>
+    </div>
+
+    <div class="recovery-code-list">
         @for (var row = 0; row < (Model.RecoveryCodes?.Length ?? 0); row += 2)
         {
-            <code class="recovery-code">@Model.RecoveryCodes![row]</code><text>&nbsp;</text><code class="recovery-code">@Model.RecoveryCodes[row + 1]</code><br />
+            <div class="recovery-code-item">
+                <code>@Model.RecoveryCodes![row]</code>
+
+                @if (row + 1 < Model.RecoveryCodes.Length)
+                {
+                    <code>@Model.RecoveryCodes[row + 1]</code>
+                }
+            </div>
         }
     </div>
+
+    <div class="recovery-codes-reminder">
+        <i class="fas fa-lock"></i>
+        These codes will not be shown again after you leave this page.
+        Make sure you have saved them securely.
+    </div>
+
+    <div class="delete-cancel">
+        <a asp-page="./TwoFactorAuthentication">
+            <i class="fas fa-arrow-left"></i>
+            Back to Security Settings
+        </a>
+    </div>
+
 </div>

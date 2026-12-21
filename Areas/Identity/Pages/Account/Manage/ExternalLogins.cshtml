@@ -1,54 +1,111 @@
-
 @page
 @model ExternalLoginsModel
+
 @{
-    ViewData["Title"] = "Manage your external logins";
+    ViewData["Title"] = "Manage External Logins";
     ViewData["ActivePage"] = ManageNavPages.ExternalLogins;
 }
 
-<partial name="_StatusMessage" for="StatusMessage" />
-@if (Model.CurrentLogins?.Count > 0)
-{
-    <h3>Registered Logins</h3>
-    <table class="table">
-        <tbody>
-            @foreach (var login in Model.CurrentLogins)
-            {
-                <tr>
-                    <td id="@($"login-provider-{login.LoginProvider}")">@login.ProviderDisplayName</td>
-                    <td>
+<div class="account-profile external-logins-card">
+
+    <div class="account-profile-header">
+        <div class="login-icon">
+            <i class="fas fa-link"></i>
+        </div>
+
+        <h2>Connected Accounts</h2>
+        <p>Manage the external accounts you use to sign in.</p>
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    @if (Model.CurrentLogins?.Count > 0)
+    {
+        <div class="external-login-section">
+            <h4>
+                <i class="fas fa-check-circle"></i>
+                Registered Logins
+            </h4>
+
+            <div class="external-login-list">
+                @foreach (var login in Model.CurrentLogins)
+                {
+                    <div class="external-login-item">
+                        <div class="external-login-provider">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="@($"login-provider-{login.LoginProvider}")">
+                                @login.ProviderDisplayName
+                            </span>
+                        </div>
+
                         @if (Model.ShowRemoveButton)
                         {
-                            <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
-                                <div>
-                                    <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
-                                    <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
-                                    <button type="submit" class="btn btn-primary" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
-                                </div>
+                            <form id="@($"remove-login-{login.LoginProvider}")"
+                                  asp-page-handler="RemoveLogin"
+                                  method="post">
+
+                                <input asp-for="@login.LoginProvider"
+                                       name="LoginProvider"
+                                       type="hidden" />
+
+                                <input asp-for="@login.ProviderKey"
+                                       name="ProviderKey"
+                                       type="hidden" />
+
+                                <button type="submit"
+                                        class="security-button danger"
+                                        title="Remove this @login.ProviderDisplayName login from your account">
+                                    <i class="fas fa-unlink"></i>
+                                    Remove
+                                </button>
                             </form>
                         }
-                        else
-                        {
-                            @: &nbsp;
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
-@if (Model.OtherLogins?.Count > 0)
-{
-    <h4>Add another service to log in.</h4>
-    <hr />
-    <form id="link-login-form" asp-page-handler="LinkLogin" method="post" class="form-horizontal">
-        <div id="socialLoginList">
-            <p>
-                @foreach (var provider in Model.OtherLogins)
-                {
-                    <button id="@($"link-login-button-{provider.Name}")" type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                    </div>
                 }
-            </p>
+            </div>
         </div>
-    </form>
-}
+    }
+    else
+    {
+        <div class="external-login-empty">
+            <i class="fas fa-info-circle"></i>
+            <p>You don't currently have any external accounts connected.</p>
+        </div>
+    }
+
+    @if (Model.OtherLogins?.Count > 0)
+    {
+        <div class="external-login-section">
+            <h4>
+                <i class="fas fa-plus-circle"></i>
+                Add Another Sign-In Provider
+            </h4>
+
+            <p>Connect another account to use it when signing in.</p>
+
+            <form id="link-login-form"
+                  asp-page-handler="LinkLogin"
+                  method="post">
+
+                <div class="external-login-providers" id="socialLoginList">
+                    @foreach (var provider in Model.OtherLogins)
+                    {
+                        <button id="@($"link-login-button-{provider.Name}")"
+                                type="submit"
+                                class="security-button secondary"
+                                name="provider"
+                                value="@provider.Name"
+                                title="Log in using your @provider.DisplayName account">
+                            <i class="fas fa-link"></i>
+                            @provider.DisplayName
+                        </button>
+                    }
+                </div>
+            </form>
+        </div>
+    }
+
+</div>
+
+
+

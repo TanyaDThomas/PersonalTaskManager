@@ -1,11 +1,39 @@
 @page
 @model DownloadPersonalDataModel
+
 @{
     ViewData["Title"] = "Download Your Data";
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h3>@ViewData["Title"]</h3>
+<div class="account-profile download-data-card">
+
+    <div class="account-profile-header">
+        <div class="login-icon">
+            <i class="fas fa-file-download"></i>
+        </div>
+
+        <h2>Download Your Personal Data</h2>
+        <p>Request a copy of the personal information associated with your account.</p>
+    </div>
+
+    <div class="download-data-info">
+        <i class="fas fa-info-circle"></i>
+        <p>
+            Your personal data will be prepared in a downloadable file.
+            Keep this information somewhere secure, as it may contain
+            private account details.
+        </p>
+    </div>
+
+    <div class="delete-cancel">
+        <a asp-page="./PersonalData">
+            <i class="fas fa-arrow-left"></i>
+            Back to Personal Data
+        </a>
+    </div>
+
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

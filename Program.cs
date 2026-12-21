@@ -6,9 +6,18 @@ using PersonalTaskManager.Application.Contracts;
 using PersonalTaskManager.Application.Services;
 using PersonalTaskManager.Infrastructure.Customs;
 using PersonalTaskManager.Infrastructure.Data;
+using Resend;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Resend Email Sender
+builder.Services.AddResend(options =>
+{
+    options.ApiToken = builder.Configuration["Resend:ApiKey"]
+        ?? throw new InvalidOperationException(
+            "Resend API key is not configured.");
+});
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -21,7 +30,7 @@ builder.Services.AddIdentity<
     Microsoft.AspNetCore.Identity.IdentityUser,
     IdentityRole>(options =>
 {
-    options.SignIn.RequireConfirmedAccount = false;
+    options.SignIn.RequireConfirmedAccount = true;
 
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.DefaultLockoutTimeSpan =

@@ -1,30 +1,72 @@
+
+
+
+
 @page
 @model DeletePersonalDataModel
+
 @{
     ViewData["Title"] = "Delete Personal Data";
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h3>@ViewData["Title"]</h3>
+<div class="account-profile delete-data-card">
 
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
-    </p>
-</div>
+    <div class="account-profile-header">
+        <div class="login-icon delete-data-icon">
+            <i class="fas fa-user-slash"></i>
+        </div>
+        <h2>Delete Your Account</h2>
+        <p>Review the information below before proceeding.</p>
+    </div>
 
-<div>
+    <div class="delete-warning">
+        <div class="delete-warning-heading">
+            <i class="fas fa-exclamation-triangle"></i>
+            Permanent Action
+        </div>
+
+        <p>
+            Deleting your personal data will permanently remove your account.
+            This action cannot be undone.
+        </p>
+    </div>
+
     <form id="delete-user" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"
+             role="alert"></div>
+
         @if (Model.RequirePassword)
         {
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Please enter your password." />
-                <label asp-for="Input.Password" class="form-label"></label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            <div class="form-floating mb-4">
+                <input asp-for="Input.Password"
+                       class="form-control login-input"
+                       autocomplete="current-password"
+                       aria-required="true"
+                       placeholder="Enter your password" />
+
+                <label asp-for="Input.Password">Confirm Your Password</label>
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
             </div>
         }
-        <button class="w-100 btn btn-lg btn-danger" type="submit">Delete data and close my account</button>
+
+        <button class="delete-account-button"
+                type="submit">
+            <i class="fas fa-trash-alt"></i>
+            Delete Data and Close My Account
+        </button>
+
+        <div class="delete-cancel">
+            <a asp-page="./PersonalData">
+                <i class="fas fa-arrow-left"></i>
+                Go Back
+            </a>
+        </div>
+
     </form>
 </div>
 
